@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Soma dos Números</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .box {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      z-index: 2;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #22c55e;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    #resultado {
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    .sixseven {
+      position: absolute;
+      font-size: 60px;
+      font-weight: bold;
+      color: #22c55e;
+      animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+      0% {
+        transform: scale(0.5) rotate(0deg);
+        opacity: 0;
+      }
+      50% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(2.5) rotate(360deg) translateY(-200px);
+        opacity: 0;
+      }
+    }
+
+    .gif {
+      position: absolute;
+      width: 200px;
+      z-index: 1;
+      animation: fadeOut 2s forwards;
+    }
+
+    @keyframes fadeOut {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Adivinhe A Ordem certa para o resutado ser 67</h2>
+
+    <input type="number" id="a" placeholder="Digite um número">
+    <input type="number" id="b" placeholder="Digite outro número">
+    <input type="number" id="c" placeholder="Digite outro número">
+    <input type="number" id="d" placeholder="Digite outro número">
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <!-- SOM -->
+  <audio id="audio" src="https://www.myinstants.com/media/sounds/vine-boom.mp3"></audio>
+
+  <script>
+    function calcular() {
+      let A = Number(document.getElementById('a').value);
+      let B = Number(document.getElementById('b').value);
+      let C = Number(document.getElementById('c').value);
+      let D = Number(document.getElementById('d').value);
+
+      let resultado = A + B + C + D;
+
+      if (resultado === 67) {
+        document.getElementById('resultado').innerText = "Aí é muito fácil professora, é SixSeven 😎";
+        document.getElementById('audio').play();
+        criarAnimacao();
+        mostrarGif();
+      } else {
+        document.getElementById('resultado').innerText = "O resultado é: " + resultado;
+      }
+    }
+
+    function criarAnimacao() {
+      for (let i = 0; i < 10; i++) {
+        let el = document.createElement('div');
+        el.className = 'sixseven';
+        el.innerText = 'SIX SEVEN';
+
+        el.style.left = Math.random() * window.innerWidth + 'px';
+        el.style.top = Math.random() * window.innerHeight + 'px';
+
+        document.body.appendChild(el);
+
+        setTimeout(() => {
+          el.remove();
+        }, 1000);
+      }
+    }
+
+    function mostrarGif() {
+      let gif = document.createElement('img');
+      gif.src = "assets/sixseven.gif";
+      gif.className = 'gif';
+
+      gif.style.left = Math.random() * (window.innerWidth - 200) + 'px';
+      gif.style.top = Math.random() * (window.innerHeight - 200) + 'px';
+
+      document.body.appendChild(gif);
+
+      setTimeout(() => {
+        gif.remove();
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
